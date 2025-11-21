@@ -1,0 +1,102 @@
+/* ================================
+   Fondo con imagen + overlay neon
+   ================================ */
+.bg-tenis-pro {
+    background-image: url("img/mi-fondo-tenis.jpg"); 
+    /* 🔄 Cambia aquí la ruta de tu imagen */
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Overlay oscuro con glow */
+.bg-tenis-pro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.55);
+    box-shadow: inset 0 0 120px #00eaff88;
+    backdrop-filter: blur(3px);
+    z-index: 1;
+}
+
+/* Partículas animadas */
+.bg-tenis-pro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: radial-gradient(circle, #00eaff 2px, transparent 2px);
+    background-size: 100px 100px;
+    animation: moveParticles 12s linear infinite;
+    opacity: 0.4;
+    z-index: 2;
+}
+
+@keyframes moveParticles {
+    0% { background-position: 0 0; }
+    100% { background-position: 200px 400px; }
+}
+
+/* ================================
+   Glassmorphism Card
+   ================================ */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.3);
+    border-radius: 25px;
+    padding: 2rem;
+    position: relative;
+    z-index: 5;
+}
+
+/* Inputs estilos */
+.input-field {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    color: white;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-field:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 10px #00eaff;
+}
+
+/* Botón */
+.btn-blue {
+    background: linear-gradient(90deg, #00eaff, #0088ff);
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-blue:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00eaff;
+}
+
+/* Animación card */
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 1s ease forwards;
+}

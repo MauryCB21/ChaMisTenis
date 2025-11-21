@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChaMisTenis - Login</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- AQUI SE CARGA SUPABASE (OBLIGATORIO) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body class="bg-tenis-pro min-h-screen flex items-center justify-center">
+
+    <div class="glass-card w-[90%] max-w-md text-white animate-fade-in-up">
+        <h1 class="text-4xl font-bold text-center mb-6">
+            Bienvenido a <span class="text-cyan-300">ChaMisTenis</span>
+        </h1>
+
+        <!-- LOGIN -->
+        <form id="login-form" class="space-y-4">
+            <input type="text" id="login-username" placeholder="Usuario" class="input-field">
+            <input type="password" id="login-password" placeholder="Contraseña" class="input-field">
+
+            <button type="submit" class="btn-blue w-full">Iniciar Sesión</button>
+
+            <p class="text-center opacity-80">
+                ¿No tienes cuenta?
+                <span class="text-cyan-300 cursor-pointer hover:underline" onclick="showRegister()">Crear una</span>
+            </p>
+        </form>
+
+        <!-- REGISTRO -->
+        <form id="register-form" class="space-y-4 hidden">
+            <input type="text" id="reg-username" placeholder="Nombre" class="input-field">
+            <input type="email" id="reg-email" placeholder="Correo" class="input-field">
+            <input type="password" id="reg-password" placeholder="Contraseña" class="input-field">
+            <input type="password" id="reg-password2" placeholder="Confirmar contraseña" class="input-field">
+
+            <button type="submit" class="btn-blue w-full">Registrarse</button>
+
+            <p class="text-center opacity-80">
+                ¿Ya tienes cuenta?
+                <span class="text-cyan-300 cursor-pointer hover:underline" onclick="showLogin()">Iniciar sesión</span>
+            </p>
+        </form>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

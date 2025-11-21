@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - ChaMisTenis</title>
+    <link rel="stylesheet" href="cart.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="cart.js" defer></script>
+
+</head>
+
+
+<body>
+
+    <!-- NAV -->
+    <nav class="cart-navbar">
+        <h1 class="logo">ChaMis<span>Tenis</span></h1>
+        <a href="index.html" class="back-btn">← Regresar</a>
+    </nav>
+
+    <main class="cart-container">
+
+        <h2 class="cart-title">🛒 Tu Carrito</h2>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-summary">
+            <p class="summary-text">Total: <span id="cart-total">$0.00</span></p>
+            <button id="pay-btn" class="pay-btn">Proceder al Pago</button>
+        </div>
+
+        <div id="payment-section" class="payment hidden">
+            <h3>💵 Selecciona tu método de pago</h3>
+
+            <select id="payment-method" class="input">
+                <option value="" disabled selected>Seleccionar...</option>
+                <option value="cash">Efectivo</option>
+                <option value="card">Tarjeta</option>
+            </select>
+
+            <div id="payment-fields"></div>
+
+            <button id="confirm-payment" class="confirm-btn">Finalizar Compra</button>
+        </div>
+
+        <div id="ticket" class="ticket hidden">
+            <h3>🎟 Recibo de Compra</h3>
+            <div id="ticket-content"></div>
+
+            <button class="finish-btn" onclick="window.location.href='index.html'">
+                Finalizar
+            </button>
+        </div>
+
+    </main>
+
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChaMisTenis</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- SWEET ALERT 2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        #cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 350px;
+    height: 100%;
+    background: #00141a;
+    color: white;
+    padding: 25px;
+    box-shadow: -5px 0 25px #00eaff90;
+    transition: 0.4s;
+    z-index: 9999;
+}
+
+#cart-sidebar.open {
+    right: 0;
+}
+
+.footer {
+    background: linear-gradient(to top, #000, #00141a);
+    border-top: 2px solid #00eaff;
+    padding: 60px 20px;
+    text-align: center;
+    color: white;
+    margin-top: 60px;
+    box-shadow: 0 0 35px #00eaff80;
+}
+
+/* DIVISOR */
+.footer .divider {
+    width: 120px;
+    height: 3px;
+    background: #00eaff;
+    margin: 25px auto;
+    border-radius: 5px;
+    box-shadow: 0 0 12px #00eaff;
+}
+
+/* TITULOS */
+.footer h2 {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 5px;
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff;
+}
+
+/* TEXTO */
+.footer p {
+    opacity: 0.85;
+    font-size: 18px;
+    margin: 4px 0;
+}
+
+/* FORMULARIO ULTRA NOTABLE */
+.contact-form {
+    margin: 40px auto 20px;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 25px;
+    background: rgba(0, 34, 43, 0.6);
+    border: 1px solid #00eaff;
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px #00eaff80;
+}
+
+/* CAMPOS */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    background: #000;
+    border: 2px solid #00eaff;
+    color: #00eaff;
+    border-radius: 10px;
+    font-size: 16px;
+    box-shadow: 0 0 10px #00eaff50 inset;
+    transition: 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: white;
+    box-shadow: 0 0 18px #00eaff;
+    outline: none;
+}
+
+.contact-form textarea {
+    height: 150px;
+    resize: none;
+}
+
+/* PLACEHOLDER */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #7be8ff;
+}
+
+/* BOTÓN LLAMATIVO */
+.contact-form button {
+    padding: 14px;
+    margin-top: 5px;
+    background: #00eaff;
+    color: #00141a;
+    border: none;
+    border-radius: 10px;
+    font-weight: 900;
+    font-size: 17px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    box-shadow: 0 0 18px #00eaff;
+}
+
+.contact-form button:hover {
+    background: white;
+    color: #00aacc;
+    transform: scale(1.05);
+    box-shadow: 0 0 25px white;
+}
+
+/* COPYRIGHT */
+.footer .copy {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+
+</style>
+
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-white/10 border-b border-white/20 shadow-[0_0_25px_#00eaff]">
+        <div class="max-w-7xl mx-auto flex justify-between items-center py-4 px-6">
+
+            <div class="text-4xl font-extrabold tracking-widest drop-shadow-[0_0_15px_#00eaff]">
+                ChaMis<span class="text-cyan-400">Tenis</span>
+            </div>
+
+            <ul class="flex gap-10 text-xl font-semibold">
+                <li class="hover:text-cyan-400 hover:scale-125 transition">Inicio</li>
+                <li class="hover:text-cyan-400 hover:scale-125 transition">Productos</li>
+                <li class="hover:text-cyan-400 hover:scale-125 transition">Colecciones</li>
+                <li class="hover:text-cyan-400 hover:scale-125 transition">Contacto</li>
+            </ul>
+
+            <button onclick="openCart()" class="btn-blue">🛒 Carrito</button>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="mt-24 p-6 text-center animate-fade-in-up">
+        <h1 class="text-6xl font-extrabold drop-shadow-[0_0_20px_#00eaff]">
+            ChaMis<span class="text-cyan-400">Tenis</span>
+        </h1>
+        <p class="text-xl opacity-80 mt-2">Donde cada paso brilla más que el anterior ✨</p>
+    </header>
+
+    <!-- PRODUCTOS -->
+    <main class="container mx-auto p-6">
+        <h2 class="text-5xl font-extrabold drop-shadow-[0_0_15px_#00eaff] mb-10">
+            Nuestras Últimas Colecciones
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+            <!-- EXISTENTES -->
+            <div class="product-card p-5">
+                <img src="img/tenis1.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Tenis AirMax Pro</h3>
+                <p class="opacity-80">$1499 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Tenis AirMax Pro',1499)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis2.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Tenis StreetRunner</h3>
+                <p class="opacity-80">$1299 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Tenis StreetRunner',1299)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis3.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Nike Blazer</h3>
+                <p class="opacity-80">$1899 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Nike Blazer',1899)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis4.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Tenis RetroWave</h3>
+                <p class="opacity-80">$1599 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Tenis RetroWave',1599)">Agregar</button>
+            </div>
+
+            <!-- NUEVOS -->
+            <div class="product-card p-5">
+                <img src="img/tenis5.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Tenis UltraFast</h3>
+                <p class="opacity-80">$2099 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Tenis UltraFast',2099)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis6.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Future X</h3>
+                <p class="opacity-80">$2399 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Future X',2399)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis7.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Skyline Runner</h3>
+                <p class="opacity-80">$1749 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Skyline Runner',1749)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis8.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Velocity Pro</h3>
+                <p class="opacity-80">$2299 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Velocity Pro',2299)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis9.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Neo Sport</h3>
+                <p class="opacity-80">$1899 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Neo Sport',1899)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis10.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Urban Boost</h3>
+                <p class="opacity-80">$2049 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Urban Boost',2049)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis11.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">Alpha Step</h3>
+                <p class="opacity-80">$1599 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('Alpha Step',1599)">Agregar</button>
+            </div>
+
+            <div class="product-card p-5">
+                <img src="img/tenis12.jpg" class="w-full h-48 object-cover rounded-xl" />
+                <h3 class="text-2xl font-bold mt-4">PowerTrail 3000</h3>
+                <p class="opacity-80">$1899 MXN</p>
+                <button class="btn-blue mt-3" onclick="addToCart('PowerTrail 3000',1899)">Agregar</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- CARRITO SIDEBAR -->
+    <div id="cart-sidebar">
+        <h2 class="text-2xl font-bold mb-4">🛒 Tu Carrito</h2>
+
+        <div id="cart-container"></div>
+
+        <p class="text-xl mt-4">Total: <strong>$<span id="cart-total">0</span> MXN</strong></p>
+
+        <p class="mt-4 font-bold">Método de pago:</p>
+        <label><input type="radio" name="payment" value="Efectivo"> Efectivo</label><br>
+        <label><input type="radio" name="payment" value="Tarjeta"> Tarjeta</label>
+
+        <button class="btn-blue mt-4 w-full" onclick="checkout()">Pagar</button>
+        <button onclick="closeCart()" class="btn-blue mt-2 w-full">Cerrar</button>
+    </div>
+
+    <!-- FOOTER -->
+  <footer class="footer">
+    <h2>Contacto</h2>
+
+    <p>📍 Avenida Universidad 123</p>
+    <p>☎ 771 960 9651</p>
+    <p>📧 yolo210203@gmail.com</p>
+
+    <div class="divider"></div>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <form class="contact-form">
+        <input type="text" placeholder="Tu nombre" required>
+        <input type="email" placeholder="Tu correo" required>
+        <textarea placeholder="Escribe tu mensaje..." required></textarea>
+        <button type="submit">Enviar Mensaje</button>
+    </form>
+
+    <p class="copy">© 2025 ChaMisTenis — Todos los derechos reservados.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

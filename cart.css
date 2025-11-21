@@ -1,0 +1,180 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000;
+    color: white;
+}
+
+/* NAV */
+.cart-navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border-bottom: 2px solid cyan;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    text-shadow: 0 0 20px cyan;
+}
+
+.logo span {
+    color: cyan;
+}
+
+.back-btn {
+    color: cyan;
+    font-size: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: scale(1.1);
+}
+
+/* CONTENEDOR */
+.cart-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+
+    /* ==== SCROLL AÑADIDO SOLO AL CARRITO ==== */
+    max-height: 75vh;
+    overflow-y: auto;
+    padding-right: 12px;
+}
+
+/* ESTILO DEL SCROLL */
+.cart-container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.cart-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(4px);
+    border-radius: 10px;
+}
+
+.cart-container::-webkit-scrollbar-thumb {
+    background: cyan;
+    border-radius: 10px;
+    box-shadow: 0 0 15px cyan;
+}
+
+.cart-container::-webkit-scrollbar-thumb:hover {
+    background: #00eaff;
+    box-shadow: 0 0 25px cyan;
+}
+
+/* ITEMS */
+.cart-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid cyan;
+    box-shadow: 0 0 20px cyan;
+}
+
+.item-img {
+    width: 120px;
+    border-radius: 10px;
+}
+
+.item-info {
+    flex-grow: 1;
+    padding-left: 20px;
+}
+
+.remove-btn {
+    background: red;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* RESUMEN */
+.cart-summary {
+    margin-top: 20px;
+    padding: 20px;
+    border-top: 2px solid cyan;
+}
+
+.pay-btn {
+    background: cyan;
+    color: black;
+    font-weight: bold;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pay-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px cyan;
+}
+
+/* PAGO */
+.payment {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid cyan;
+    border-radius: 10px;
+    box-shadow: 0 0 20px cyan;
+}
+
+.input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid cyan;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.confirm-btn {
+    background: lime;
+    color: black;
+    font-weight: bold;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.confirm-btn:hover {
+    transform: scale(1.05);
+}
+
+/* TICKET */
+.ticket {
+    margin-top: 40px;
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 25px cyan;
+}
+
+.finish-btn {
+    margin-top: 20px;
+    background: cyan;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
